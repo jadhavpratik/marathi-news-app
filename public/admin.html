@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>🔐 Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚙️ Admin Dashboard</h1>
+    <a href="index.html" class="home-link">Go to Home Page</a>
+  </header>
+
+  <div class="admin-content">
+    <section>
+      <h2>📰 Add New Post</h2>
+      <form id="newsForm">
+        <input type="text" id="title" placeholder="Title" required /><br />
+        <input type="url" id="image" placeholder="Image URL (e.g., https://example.com/img.jpg)" required /><br />
+        <textarea id="description" placeholder="Description / Content" required></textarea><br />
+        <button type="submit" class="primary-btn">Add News</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>🗑️ Manage Posts</h2>
+      <div id="manageContainer">
+        <p>Loading posts...</p>
+      </div>
+    </section>
+  </div>
+  
+  <script src="admin.js"></script>
+</body>
+</html>

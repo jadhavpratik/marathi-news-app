@@ -1,0 +1,233 @@
+/* public/style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #c8102e; /* Red/Maroon */
+    --secondary-color: #1a1a1a;
+    --background-color: #f9f9f9;
+    --card-bg: white;
+}
+
+/* --- Base Styles (Mobile-First) --- */
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 1.5em; /* Smaller on mobile */
+}
+
+/* --- Buttons --- */
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background-color 0.3s;
+    font-size: 0.9em;
+}
+
+.primary-btn:hover {
+    background-color: #a00c24; 
+}
+
+.delete-btn {
+    background-color: #dc3545; 
+    color: white;
+    padding: 5px 8px; /* Smaller padding */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 5px; /* Reduced margin */
+    transition: background-color 0.3s;
+    font-size: 0.8em;
+}
+
+/* --- News Cards (Home Page) --- */
+#newsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5px; /* Reduced padding */
+}
+
+.news-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 10px 0; /* Reduced margin */
+    width: 95%;
+    padding: 15px; /* Reduced padding */
+    text-align: left;
+    transition: transform 0.2s;
+}
+
+.news-card img {
+    width: 100%;
+    max-height: 250px; /* Max height for mobile images */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.news-card h3 {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.news-card p {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* --- Login Page --- */
+.login-container {
+    width: 90%;
+    max-width: 350px;
+    margin: 50px auto; /* Reduced top margin */
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+/* --- Admin Dashboard --- */
+.admin-content {
+    max-width: 95%; /* Wider on mobile */
+    margin: 0 auto;
+    padding: 10px;
+    text-align: left;
+}
+
+.admin-content section {
+    padding: 20px; /* Reduced padding */
+    margin-bottom: 20px;
+}
+
+.admin-content input[type="text"],
+.admin-content input[type="url"],
+.admin-content textarea {
+    width: 100%;
+    padding: 8px; /* Reduced padding */
+    margin-bottom: 8px;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically on small screens */
+    align-items: flex-start;
+    padding: 10px;
+}
+
+.admin-card h4 {
+    flex-grow: 1;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    white-space: normal; /* Allow title to wrap */
+}
+
+.admin-card small {
+    margin-bottom: 10px;
+}
+
+.home-link {
+    display: block; /* Make it take full width for better tapping */
+    text-align: right;
+    margin-right: 5px;
+    font-size: 0.9em;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* --- MEDIA QUERY FOR TABLET AND DESKTOP (Min Width: 600px) --- */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 600px) {
+    
+    h1 {
+        font-size: 2em; /* Restore larger size */
+    }
+
+    /* --- News Cards --- */
+    #newsContainer {
+        padding: 0 10px;
+    }
+    
+    .news-card {
+        margin: 20px 0;
+        max-width: 700px; /* Maximum width for desktop view */
+        padding: 20px;
+    }
+    
+    .news-card img {
+        max-height: 400px;
+        margin-bottom: 15px;
+    }
+    
+    .news-card h3 {
+        font-size: 1.5em;
+    }
+
+    .news-card p {
+        font-size: 1em;
+    }
+
+    /* --- Admin Dashboard --- */
+    .admin-content {
+        max-width: 800px; /* Wider content area */
+        padding: 20px;
+    }
+
+    .admin-content section {
+        padding: 25px;
+    }
+    
+    .admin-card {
+        flex-direction: row; /* Layout horizontally on large screens */
+        align-items: center;
+    }
+
+    .admin-card h4 {
+        font-size: 1em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-right: 15px;
+        margin-bottom: 0;
+    }
+
+    .delete-btn {
+        margin-left: 10px;
+    }
+    
+    .home-link {
+        display: inline;
+        margin-left: 20px;
+        font-size: 1em;
+    }
+}
